@@ -249,11 +249,15 @@ body {
 /* فرم */
 .form-container {
   padding: 16px;
+  background: #f5f0e6;
 }
 
 .image-upload {
   text-align: center;
   margin-bottom: 20px;
+  background: #c5b87a;
+  padding: 16px;
+  border-radius: 12px;
 }
 
 .image-preview {
@@ -279,40 +283,46 @@ body {
 .btn-image {
   background: #2ecc71;
   color: white;
-  padding: 10px 24px;
+  padding: 12px 28px;
   border-radius: 8px;
   font-weight: bold;
   cursor: pointer;
   display: inline-block;
+  font-size: 15px;
 }
 
 .form-group {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .form-group label {
-  display: block;
+  background: #27ae60;
+  color: white;
+  padding: 11px 12px;
+  border-radius: 8px;
   font-size: 13px;
   font-weight: bold;
-  margin-bottom: 5px;
-  color: #2c3e50;
+  min-width: 110px;
+  text-align: center;
 }
 
 .form-group input,
 .form-group textarea {
-  width: 100%;
+  flex: 1;
   padding: 11px 14px;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  border: none;
+  border-radius: 8px;
   font-size: 14px;
   outline: none;
-  background: #f8f9fa;
+  background: #d4e157;
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: #3498db;
-  background: white;
+  background: #c0ca33;
 }
 
 .btn-save {
@@ -324,7 +334,7 @@ body {
   border-radius: 12px;
   font-size: 16px;
   font-weight: bold;
-  margin-top: 10px;
+  margin-top: 16px;
   cursor: pointer;
 }
 
