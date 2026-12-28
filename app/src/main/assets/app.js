@@ -91,22 +91,31 @@ function renderComponents(filter = '') {
     const card = document.createElement('div');
     card.className = 'component-card';
 
-    const imgHtml = comp.image 
-      ? `<img src="${comp.image}" alt="عکس">` 
-      : 'بدون عکس';
-
     card.innerHTML = `
       <div class="card-top">
         <div class="card-info">
-          <div class="name">نام قطعه: ${comp.name || '-'}</div>
-          <div class="value">مقدار/ظرفیت: ${comp.value || '-'}</div>
+          <div class="name">
+            <span class="icon">⚡</span>
+            نام قطعه: ${comp.name || '-'}
+          </div>
+          <div class="value">
+            مقدار قطعه: ${comp.value || '-'}
+          </div>
         </div>
-        <div class="card-image">${imgHtml}</div>
+        <div class="card-image">
+          \( {comp.image ? `<img src=" \){comp.image}" alt="عکس">` : '<span>بدون عکس</span>'}
+        </div>
       </div>
       <div class="card-buttons">
-        <button class="btn-details" onclick="showDetails('${comp.id}')">جزییات بیشتر</button>
-        <button class="btn-edit" onclick="editComponent('${comp.id}')">ویرایش</button>
-        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">حذف</button>
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">
+          🗑 حذف
+        </button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">
+          ✏️ ویرایش
+        </button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">
+          ℹ️ جزئیات بیشتر
+        </button>
       </div>
     `;
     list.appendChild(card);
@@ -204,7 +213,6 @@ function saveComponent() {
   if (editingId) {
     const index = components.findIndex(c => c.id === editingId);
     if (index !== -1) {
-      // اگر عکس جدید انتخاب نشده، عکس قبلی رو نگه دار
       if (!currentImage) data.image = components[index].image;
       components[index] = data;
     }
