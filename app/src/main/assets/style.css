@@ -329,9 +329,8 @@ body {
   font-weight: bold;
   margin-top: 16px;
   cursor: pointer;
-}
-
-/* جزییات */
+*‌‌
+/* صفحه جزییات */
 .details-container {
   padding: 20px 16px;
 }
@@ -364,11 +363,11 @@ body {
 
 .detail-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   padding: 14px 16px;
   border-bottom: 1px solid #f0f0f0;
   font-size: 14px;
+  gap: 8px;
 }
 
 .detail-item:nth-child(odd) {
@@ -382,12 +381,11 @@ body {
 .detail-item .label {
   font-weight: bold;
   color: #1e3a5f;
-  min-width: 130px;
+  white-space: nowrap;
 }
 
 .detail-item .value {
   color: #334155;
-  text-align: left;
   flex: 1;
 }
 
@@ -403,7 +401,6 @@ body {
   margin-top: 24px;
   cursor: pointer;
 }
-
 /* موجودی کم */
 .low-stock-card {
   background: #fff5f5;
