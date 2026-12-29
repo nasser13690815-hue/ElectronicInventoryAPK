@@ -329,7 +329,8 @@ body {
   font-weight: bold;
   margin-top: 16px;
   cursor: pointer;
-*‌‌
+}
+
 /* صفحه جزییات */
 .details-container {
   padding: 20px 16px;
@@ -401,6 +402,7 @@ body {
   margin-top: 24px;
   cursor: pointer;
 }
+
 /* موجودی کم */
 .low-stock-card {
   background: #fff5f5;
