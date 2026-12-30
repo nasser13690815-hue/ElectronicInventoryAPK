@@ -162,51 +162,16 @@ function closeForm() {
   renderComponents();
 }
 
-function previewImage(e) {
-  const file = e.target.files[0];
+function previewImage(event) {
+  const file = event.target.files[0];
   if (!file) return;
 
   const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      // حداکثر عرض و ارتفاع عکس
-      const MAX_WIDTH = 400;
-      const MAX_HEIGHT = 400;
-
-      let width = img.width;
-      let height = img.height;
-
-      // اگر عکس بزرگ بود، کوچکش می‌کنیم
-      if (width > height) {
-        if (width > MAX_WIDTH) {
-          height = Math.round(height * MAX_WIDTH / width);
-          width = MAX_WIDTH;
-        }
-      } else {
-        if (height > MAX_HEIGHT) {
-          width = Math.round(width * MAX_HEIGHT / height);
-          height = MAX_HEIGHT;
-        }
-      }
-
-      // کشیدن عکس روی canvas برای کوچک کردن
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-
-      // تبدیل به base64 با کیفیت مناسب
-      currentImage = canvas.toDataURL('image/jpeg', 0.7);
-
-      // نمایش پیش‌نمایش
-      document.getElementById('image-preview').innerHTML = `<img src="${currentImage}">`;
-    };
-    img.src = ev.target.result;
+  reader.onload = function(e) {
+    currentImage = e.target.result;
+    document.getElementById('image-preview').innerHTML = `<img src="${currentImage}">`;
   };
   reader.readAsDataURL(file);
-}
 }
 
 function saveComponent() {
