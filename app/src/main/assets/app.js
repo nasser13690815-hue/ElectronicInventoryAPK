@@ -104,9 +104,9 @@ function renderComponents(filter = '') {
         <div class="card-image">${imgHtml}</div>
       </div>
       <div class="card-buttons">
-        <button class="btn-details" onclick="showDetails('${comp.id}')">جزییات بیشتر</button>
-        <button class="btn-edit" onclick="editComponent('${comp.id}')">ویرایش</button>
-        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">حذف</button>
+        <button class="btn-details" onclick="showDetails('${comp.id}')">جزییات بیشتر🔎</button>
+        <button class="btn-edit" onclick="editComponent('${comp.id}')">ویرایش✏️</button>
+        <button class="btn-delete" onclick="deleteComponent('${comp.id}')">حذف🗑</button>
       </div>
     `;
     list.appendChild(card);
