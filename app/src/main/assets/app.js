@@ -141,100 +141,49 @@ function closeForm() {
 function previewImage(e) {
   const file = e.target.files[0];
   if (!file) return;
-
-  document.getElementById('image-preview').innerHTML = 'در حال آماده‌سازی عکس...';
-
   const reader = new FileReader();
-  reader.onload = function(ev) {
-    const img = new Image();
-    img.onload = function() {
-      const MAX = 350;
-      let width = img.width;
-      let height = img.height;
-
-      if (width > height) {
-        if (width > MAX) {
-          height = Math.round(height * MAX / width);
-          width = MAX;
-        }
-      } else {
-        if (height > MAX) {
-          width = Math.round(width * MAX / height);
-          height = MAX;
-        }
-      }
-
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, width, height);
-
-      currentImage = canvas.toDataURL('image/jpeg', 0.6);
-      document.getElementById('image-preview').innerHTML = `<img src="${currentImage}">`;
-    };
-    img.src = ev.target.result;
+  reader.onload = ev => {
+    currentImage = ev.target.result;
+    document.getElementById('image-preview').innerHTML = `<img src="${currentImage}">`;
   };
   reader.readAsDataURL(file);
 }
 
 function saveComponent() {
-  try {
-    const name = document.getElementById('f-name').value.trim();
-    if (!name) {
-      alert('نام قطعه الزامی است');
-      return;
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) return alert('نام قطعه الزامی است');
+
+  const components = getComponents();
+  const data = {
+    id: editingId || Date.now().toString(),
+    category: currentCategory,
+    name,
+    value: document.getElementById('f-value').value.trim(),
+    type: document.getElementById('f-type').value.trim(),
+    power: document.getElementById('f-power').value.trim(),
+    voltage: document.getElementById('f-voltage').value.trim(),
+    tolerance: document.getElementById('f-tolerance').value.trim(),
+    package: document.getElementById('f-package').value.trim(),
+    temp: document.getElementById('f-temp').value.trim(),
+    stock: parseInt(document.getElementById('f-stock').value) || 0,
+    current: document.getElementById('f-current').value.trim(),
+    location: document.getElementById('f-location').value.trim(),
+    description: document.getElementById('f-description').value.trim(),
+    image: currentImage
+  };
+
+  if (editingId) {
+    const i = components.findIndex(c => c.id === editingId);
+    if (i > -1) {
+      if (!currentImage) data.image = components[i].image;
+      components[i] = data;
     }
-
-    const preview = document.getElementById('image-preview');
-    if (preview.innerText.includes('آماده‌سازی')) {
-      alert('لطفاً صبر کنید تا عکس کاملاً آماده شود');
-      return;
-    }
-
-    const components = getComponents();
-
-    const data = {
-      id: editingId || Date.now().toString(),
-      category: currentCategory,
-      name: name,
-      value: document.getElementById('f-value').value.trim(),
-      type: document.getElementById('f-type').value.trim(),
-      power: document.getElementById('f-power').value.trim(),
-      voltage: document.getElementById('f-voltage').value.trim(),
-      tolerance: document.getElementById('f-tolerance').value.trim(),
-      package: document.getElementById('f-package').value.trim(),
-      temp: document.getElementById('f-temp').value.trim(),
-      stock: parseInt(document.getElementById('f-stock').value) || 0,
-      current: document.getElementById('f-current').value.trim(),
-      location: document.getElementById('f-location').value.trim(),
-      description: document.getElementById('f-description').value.trim(),
-      image: currentImage || null
-    };
-
-    if (editingId) {
-      const index = components.findIndex(c => c.id === editingId);
-      if (index !== -1) {
-        if (!currentImage) data.image = components[index].image;
-        components[index] = data;
-      }
-    } else {
-      components.push(data);
-    }
-
-    try {
-      localStorage.setItem('components', JSON.stringify(components));
-      alert('قطعه با موفقیت ذخیره شد ✓');
-      closeForm();
-    } catch (err) {
-      alert('خطا در ذخیره!\nحجم عکس‌ها زیاد است.\nلطفاً عکس کوچک‌تری انتخاب کنید یا بدون عکس ذخیره کنید.');
-      console.error(err);
-    }
-
-  } catch (error) {
-    alert('خطایی رخ داد: ' + error.message);
-    console.error(error);
+  } else {
+    components.push(data);
   }
+
+  saveComponents(components);
+  closeForm();
 }
 
 function editComponent(id) {
