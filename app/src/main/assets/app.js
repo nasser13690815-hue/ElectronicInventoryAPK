@@ -24,6 +24,7 @@ let editingId = null;
 let currentImage = null;
 
 // ==================== مدیریت صفحات ====================
+// ==================== مدیریت صفحات ====================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
