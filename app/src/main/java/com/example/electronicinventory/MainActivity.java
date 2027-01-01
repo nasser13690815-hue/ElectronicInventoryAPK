@@ -30,28 +30,42 @@ public class MainActivity extends Activity {
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
-            public boolean onShowFileChooser(
-                    WebView webView,
-                    ValueCallback<Uri[]> filePathCallback,
-                    FileChooserParams fileChooserParams) {
+     @Override
+public boolean onShowFileChooser(
+        WebView webView,
+        ValueCallback<Uri[]> filePathCallback,
+        FileChooserParams fileChooserParams) {
 
-                if (MainActivity.this.filePathCallback != null) {
-                    MainActivity.this.filePathCallback.onReceiveValue(null);
-                }
+    if (MainActivity.this.filePathCallback != null) {
+        MainActivity.this.filePathCallback.onReceiveValue(null);
+    }
 
-                MainActivity.this.filePathCallback = filePathCallback;
+    MainActivity.this.filePathCallback = filePathCallback;
 
-                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-                intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("image/*");
+    String mimeType = "*/*";
+    String[] acceptTypes = fileChooserParams.getAcceptTypes();
 
-                startActivityForResult(
-                    Intent.createChooser(intent, "انتخاب عکس"),
-                    FILE_CHOOSER_REQUEST
-                );
-
-                return true;
+    if (acceptTypes != null) {
+        for (String type : acceptTypes) {
+            if (type != null && !type.isEmpty()) {
+                mimeType = type;
+                break;
             }
+        }
+    }
+
+    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+    intent.addCategory(Intent.CATEGORY_OPENABLE);
+    intent.setType(mimeType);
+
+    startActivityForResult(
+        Intent.createChooser(intent, "انتخاب فایل"),
+        FILE_CHOOSER_REQUEST
+    );
+
+    return true;
+}       
+            
         });
 
         webView.loadUrl("file:///android_asset/index.html");
