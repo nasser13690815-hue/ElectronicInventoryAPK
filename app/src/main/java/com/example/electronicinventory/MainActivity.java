@@ -12,93 +12,80 @@ import android.webkit.ValueCallback;
 
 public class MainActivity extends Activity {
 
-    private WebView webView;
-    private ValueCallback<Uri[]> filePathCallback;
-    private static final int FILE_CHOOSER_REQUEST = 100;
+private WebView webView;  
+private ValueCallback<Uri[]> filePathCallback;  
+private static final int FILE_CHOOSER_REQUEST = 100;  
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+@Override  
+protected void onCreate(Bundle savedInstanceState) {  
+    super.onCreate(savedInstanceState);  
 
-        webView = new WebView(this);
+    webView = new WebView(this);  
 
-        WebSettings settings = webView.getSettings();
-        settings.setJavaScriptEnabled(true);
-        settings.setDomStorageEnabled(true);
+    WebSettings settings = webView.getSettings();  
+    settings.setJavaScriptEnabled(true);  
+    settings.setDomStorageEnabled(true);  
 
-        webView.setWebViewClient(new WebViewClient());
+    webView.setWebViewClient(new WebViewClient());  
 
-        webView.setWebChromeClient(new WebChromeClient() {
-            @Override
-     @Override
-public boolean onShowFileChooser(
-        WebView webView,
-        ValueCallback<Uri[]> filePathCallback,
-        FileChooserParams fileChooserParams) {
+    webView.setWebChromeClient(new WebChromeClient() {  
+        @Override  
+        public boolean onShowFileChooser(  
+                WebView webView,  
+                ValueCallback<Uri[]> filePathCallback,  
+                FileChooserParams fileChooserParams) {  
 
-    if (MainActivity.this.filePathCallback != null) {
-        MainActivity.this.filePathCallback.onReceiveValue(null);
-    }
+            if (MainActivity.this.filePathCallback != null) {  
+                MainActivity.this.filePathCallback.onReceiveValue(null);  
+            }  
 
-    MainActivity.this.filePathCallback = filePathCallback;
+            MainActivity.this.filePathCallback = filePathCallback;  
 
-    String mimeType = "*/*";
-    String[] acceptTypes = fileChooserParams.getAcceptTypes();
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);  
+            intent.addCategory(Intent.CATEGORY_OPENABLE);  
+            intent.setType("image/*");  
 
-    if (acceptTypes != null) {
-        for (String type : acceptTypes) {
-            if (type != null && !type.isEmpty()) {
-                mimeType = type;
-                break;
-            }
-        }
-    }
+            startActivityForResult(  
+                Intent.createChooser(intent, "انتخاب عکس"),  
+                FILE_CHOOSER_REQUEST  
+            );  
 
-    Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-    intent.addCategory(Intent.CATEGORY_OPENABLE);
-    intent.setType(mimeType);
+            return true;  
+        }  
+    });  
 
-    startActivityForResult(
-        Intent.createChooser(intent, "انتخاب فایل"),
-        FILE_CHOOSER_REQUEST
-    );
+    webView.loadUrl("file:///android_asset/index.html");  
 
-    return true;
-}       
-            
-        });
+    setContentView(webView);  
+}  
 
-        webView.loadUrl("file:///android_asset/index.html");
+@Override  
+protected void onActivityResult(  
+        int requestCode,  
+        int resultCode,  
+        Intent data) {  
 
-        setContentView(webView);
-    }
+    super.onActivityResult(requestCode, resultCode, data);  
 
-    @Override
-    protected void onActivityResult(
-            int requestCode,
-            int resultCode,
-            Intent data) {
+    if (requestCode == FILE_CHOOSER_REQUEST) {  
 
-        super.onActivityResult(requestCode, resultCode, data);
+        if (filePathCallback == null) {  
+            return;  
+        }  
 
-        if (requestCode == FILE_CHOOSER_REQUEST) {
+        Uri[] results = null;  
 
-            if (filePathCallback == null) {
-                return;
-            }
+        if (resultCode == RESULT_OK && data != null) {  
+            Uri uri = data.getData();  
 
-            Uri[] results = null;
+            if (uri != null) {  
+                results = new Uri[]{uri};  
+            }  
+        }  
 
-            if (resultCode == RESULT_OK && data != null) {
-                Uri uri = data.getData();
+        filePathCallback.onReceiveValue(results);  
+        filePathCallback = null;  
+    }  
+}
 
-                if (uri != null) {
-                    results = new Uri[]{uri};
-                }
-            }
-
-            filePathCallback.onReceiveValue(results);
-            filePathCallback = null;
-        }
-    }
 }
