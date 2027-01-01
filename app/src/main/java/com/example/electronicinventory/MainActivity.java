@@ -10,7 +10,6 @@ import android.webkit.WebSettings;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.ValueCallback;
-import android.webkit.FileChooserParams;
 import android.content.ActivityNotFoundException;
 
 public class MainActivity extends Activity {
@@ -38,7 +37,7 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(
                     WebView webView,
                     ValueCallback<Uri[]> callback,
-                    FileChooserParams params) {
+                    WebChromeClient.FileChooserParams params) {
 
                 if (filePathCallback != null) {
                     filePathCallback.onReceiveValue(null);
@@ -62,7 +61,7 @@ public class MainActivity extends Activity {
                 if (accept.contains("image")) {
                     intent.setType("image/*");
                 } else {
-                    intent.setType("application/json");
+                    intent.setType("*/*");
                 }
 
                 try {
