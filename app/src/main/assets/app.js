@@ -334,7 +334,7 @@ function showLowStock() {
 
 // ==================== شروع برنامه ====================
 // ==================== خروجی گرفتن اطلاعات ====================
-function exportData() {
+function exportBackup() {
   const data = getComponents();
   if (data.length === 0) {
     alert('هیچ اطلاعاتی برای خروجی گرفتن وجود ندارد');
