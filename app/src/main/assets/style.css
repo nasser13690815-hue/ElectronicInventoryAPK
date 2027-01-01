@@ -416,3 +416,20 @@ body {
   color: #c0392b;
   margin-bottom: 8px;
 }
+.action-box {
+  background: #eef5f4;
+  border: 1px solid #d8e8e5;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-box button {
+  width: 100%;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 15px;
+}
