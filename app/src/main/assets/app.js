@@ -24,7 +24,6 @@ let editingId = null;
 let currentImage = null;
 
 // ==================== مدیریت صفحات ====================
-// ==================== مدیریت صفحات ====================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
@@ -335,74 +334,3 @@ function showLowStock() {
 
 // ==================== شروع برنامه ====================
 renderCategories();
-// ==================== پشتیبان‌گیری اطلاعات ====================
-
-function exportBackup() {
-  const backupData = {
-    app: "electronic-inventory",
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    components: getComponents()
-  };
-
-  const json = JSON.stringify(backupData, null, 2);
-
-  const blob = new Blob([json], {
-    type: "application/json"
-  });
-
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "electronic-inventory-backup.json";
-
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-
-// ==================== بازیابی اطلاعات ====================
-
-function importBackup(event) {
-  const file = event.target.files[0];
-
-  if (!file) return;
-
-  const reader = new FileReader();
-
-  reader.onload = function(e) {
-    try {
-      const backupData = JSON.parse(e.target.result);
-
-      if (
-        backupData.app !== "electronic-inventory" ||
-        !Array.isArray(backupData.components)
-      ) {
-        alert("فایل پشتیبان معتبر نیست.");
-        return;
-      }
-
-      const confirmRestore = confirm(
-        "اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شوند. ادامه می‌دهید؟"
-      );
-
-      if (!confirmRestore) return;
-
-      saveComponents(backupData.components);
-
-      alert("بازیابی اطلاعات با موفقیت انجام شد.");
-
-      location.reload();
-
-    } catch (error) {
-      alert("خواندن فایل پشتیبان ناموفق بود.");
-    }
-  };
-
-  reader.readAsText(file);
-  event.target.value = "";
-}
