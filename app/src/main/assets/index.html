@@ -20,11 +20,13 @@
     </div>
 
     <div class="bottom-actions">
-      <button class="btn-warning" onclick="showLowStock()">
-        ⚠️ هشدار موجودی کم
-      </button>
+  <button class="btn-warning" onclick="showLowStock()">⚠️ هشدار موجودی کم</button>
+  <br><br>
+  <button class="btn-export" onclick="exportData()">خروجی گرفتن اطلاعات</button>
+  <br><br>
+  <button class="btn-import" onclick="document.getElementById('import-file').click()">وارد کردن اطلاعات</button>
+  <input type="file" id="import-file" accept=".json" hidden onchange="importData(event)">
     </div>
-  </div>
 
   <!-- ==================== صفحه لیست یک دسته ==================== -->
   <div id="category-screen" class="screen">
