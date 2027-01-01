@@ -331,6 +331,61 @@ function showLowStock() {
 
   showScreen('lowstock-screen');
 }
+// ==================== خروجی گرفتن اطلاعات ====================
+function exportData() {
+  const data = getComponents();
+  if (data.length === 0) {
+    alert('هیچ اطلاعاتی برای خروجی گرفتن وجود ندارد');
+    return;
+  }
 
+  const dataStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'electronic-inventory-backup.json';
+  a.click();
+
+  URL.revokeObjectURL(url);
+  alert('فایل با موفقیت دانلود شد ✓\nآن را در جای امنی نگه دارید');
+}
+
+// ==================== وارد کردن اطلاعات ====================
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+
+      if (!Array.isArray(data)) {
+        alert('فایل معتبر نیست');
+        return;
+      }
+
+      if (confirm('آیا می‌خواهید اطلاعات جدید جایگزین اطلاعات فعلی شود؟\n(اطلاعات قبلی پاک می‌شود)')) {
+        localStorage.setItem('components', JSON.stringify(data));
+        alert('اطلاعات با موفقیت وارد شد ✓\nتعداد قطعات: ' + data.length);
+        // اگر در صفحه اصلی هستیم، رفرش کن
+        if (document.getElementById('home-screen').classList.contains('active')) {
+          // هیچ کاری لازم نیست
+        } else {
+          goHome();
+        }
+      }
+    } catch (err) {
+      alert('خطا در خواندن فایل\nلطفاً فایل صحیح را انتخاب کنید');
+      console.error(err);
+    }
+  };
+  reader.readAsText(file);
+
+  // پاک کردن مقدار input تا بتوان دوباره همان فایل را انتخاب کرد
+  event.target.value = '';
+}
 // ==================== شروع برنامه ====================
 renderCategories();
