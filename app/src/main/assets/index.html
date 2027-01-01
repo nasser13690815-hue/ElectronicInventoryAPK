@@ -20,18 +20,11 @@
     </div>
 
     <div class="bottom-actions">
-  <div class="action-box">
-
-    <button class="btn-warning" onclick="showLowStock()">
-      ⚠️ هشدار موجودی کم
-    </button>
-
-    <button class="btn-save" onclick="showScreen('backup-screen')">
-      پشتیبان‌گیری و انتقال اطلاعات
-    </button>
-
-  </div>
+      <button class="btn-warning" onclick="showLowStock()">
+        ⚠️ هشدار موجودی کم
+      </button>
     </div>
+  </div>
 
   <!-- ==================== صفحه لیست یک دسته ==================== -->
   <div id="category-screen" class="screen">
@@ -135,35 +128,7 @@
       <button class="btn-close" onclick="closeDetails()">بستن صفحه</button>
     </div>
   </div>
-<!-- ==================== صفحه پشتیبان‌گیری ==================== -->
-<div id="backup-screen" class="screen">
 
-  <div class="header">
-    <button class="btn-back" onclick="goHome()">←</button>
-    <h1>پشتیبان‌گیری اطلاعات</h1>
-  </div>
-
-  <div class="form-container">
-
-    <button class="btn-save" onclick="exportBackup()">
-      دریافت فایل پشتیبان
-    </button>
-
-    <br><br>
-
-    <label class="btn-image">
-      بازیابی اطلاعات
-      <input
-        type="file"
-        id="backup-file"
-        accept=".json,application/json"
-        hidden
-        onchange="importBackup(event)"
-      />
-    </label>
-
-  </div>
-</div>
   <!-- ==================== صفحه هشدار موجودی کم ==================== -->
   <div id="lowstock-screen" class="screen">
     <div class="header">
