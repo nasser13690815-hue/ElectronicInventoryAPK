@@ -1,3 +1,4 @@
+
 package com.example.electronicinventory;
 
 import android.app.Activity;
@@ -9,83 +10,107 @@ import android.webkit.WebSettings;
 import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.ValueCallback;
+import android.webkit.FileChooserParams;
+import android.content.ActivityNotFoundException;
 
 public class MainActivity extends Activity {
 
-private WebView webView;  
-private ValueCallback<Uri[]> filePathCallback;  
-private static final int FILE_CHOOSER_REQUEST = 100;  
+    private WebView webView;
+    private ValueCallback<Uri[]> filePathCallback;
 
-@Override  
-protected void onCreate(Bundle savedInstanceState) {  
-    super.onCreate(savedInstanceState);  
+    private static final int FILE_CHOOSER_REQUEST = 100;
 
-    webView = new WebView(this);  
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-    WebSettings settings = webView.getSettings();  
-    settings.setJavaScriptEnabled(true);  
-    settings.setDomStorageEnabled(true);  
+        webView = new WebView(this);
 
-    webView.setWebViewClient(new WebViewClient());  
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
 
-    webView.setWebChromeClient(new WebChromeClient() {  
-        @Override  
-        public boolean onShowFileChooser(  
-                WebView webView,  
-                ValueCallback<Uri[]> filePathCallback,  
-                FileChooserParams fileChooserParams) {  
+        webView.setWebViewClient(new WebViewClient());
 
-            if (MainActivity.this.filePathCallback != null) {  
-                MainActivity.this.filePathCallback.onReceiveValue(null);  
-            }  
+        webView.setWebChromeClient(new WebChromeClient() {
 
-            MainActivity.this.filePathCallback = filePathCallback;  
+            @Override
+            public boolean onShowFileChooser(
+                    WebView webView,
+                    ValueCallback<Uri[]> callback,
+                    FileChooserParams params) {
 
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);  
-            intent.addCategory(Intent.CATEGORY_OPENABLE);  
-            intent.setType("image/*");  
+                if (filePathCallback != null) {
+                    filePathCallback.onReceiveValue(null);
+                }
 
-            startActivityForResult(  
-                Intent.createChooser(intent, "انتخاب عکس"),  
-                FILE_CHOOSER_REQUEST  
-            );  
+                filePathCallback = callback;
 
-            return true;  
-        }  
-    });  
+                String accept = "";
 
-    webView.loadUrl("file:///android_asset/index.html");  
+                if (params.getAcceptTypes() != null) {
+                    for (String type : params.getAcceptTypes()) {
+                        if (type != null) {
+                            accept += type.toLowerCase() + " ";
+                        }
+                    }
+                }
 
-    setContentView(webView);  
-}  
+                Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
 
-@Override  
-protected void onActivityResult(  
-        int requestCode,  
-        int resultCode,  
-        Intent data) {  
+                if (accept.contains("image")) {
+                    intent.setType("image/*");
+                } else {
+                    intent.setType("application/json");
+                }
 
-    super.onActivityResult(requestCode, resultCode, data);  
+                try {
+                    startActivityForResult(
+                        Intent.createChooser(intent, "انتخاب فایل"),
+                        FILE_CHOOSER_REQUEST
+                    );
+                } catch (ActivityNotFoundException e) {
+                    filePathCallback.onReceiveValue(null);
+                    filePathCallback = null;
+                    return false;
+                }
 
-    if (requestCode == FILE_CHOOSER_REQUEST) {  
+                return true;
+            }
+        });
 
-        if (filePathCallback == null) {  
-            return;  
-        }  
+        webView.loadUrl("file:///android_asset/index.html");
 
-        Uri[] results = null;  
+        setContentView(webView);
+    }
 
-        if (resultCode == RESULT_OK && data != null) {  
-            Uri uri = data.getData();  
+    @Override
+    protected void onActivityResult(
+            int requestCode,
+            int resultCode,
+            Intent data) {
 
-            if (uri != null) {  
-                results = new Uri[]{uri};  
-            }  
-        }  
+        super.onActivityResult(requestCode, resultCode, data);
 
-        filePathCallback.onReceiveValue(results);  
-        filePathCallback = null;  
-    }  
-}
+        if (requestCode == FILE_CHOOSER_REQUEST) {
 
+            if (filePathCallback == null) {
+                return;
+            }
+
+            Uri[] results = null;
+
+            if (resultCode == RESULT_OK && data != null) {
+                Uri uri = data.getData();
+
+                if (uri != null) {
+                    results = new Uri[]{uri};
+                }
+            }
+
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+        }
+    }
 }
